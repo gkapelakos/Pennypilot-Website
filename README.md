@@ -2,33 +2,9 @@
 
 This repository contains the source code for the official PennyPilot landing page and download portal. The website is engineered to provide a high-performance, accessible, and privacy-centric interface for the PennyPilot ecosystem.
 
-## Overview
+The site is a single page: what the app does, what it sends over the network, what doesn't work yet, and how to install it. It is built with React 18, Vite and React Router, with plain CSS and self-hosted fonts. It has no analytics or cookies.
 
-The PennyPilot website serves as the primary distribution channel and informational hub for the application. Reflecting the core principles of the PennyPilot app, this platform is optimized for efficiency, performance, and complete user privacy.
-
-## Technical Specifications
-
-The platform utilization a modern frontend architecture built for speed and stability:
-
-- **Framework**: React 18
-- **Build Engine**: Vite
-- **Navigation**: React Router 6
-- **Iconography**: Lucide React
-- **Design System**: Vanilla CSS implementation utilizing CSS Variable tokens, Grid layouts, and fluid typography.
-
-## Key Features
-
-- **Privacy-Centric**: Zero tracking scripts, third-party cookies, or analytics engines are utilized.
-- **Automated Distribution**: Direct integration with the GitHub Releases API for real-time access to the latest application binaries (APK).
-- **Responsive Architecture**: Fully optimized for mobile and desktop environments using modern CSS layout techniques.
-- **Premium Interface**: A sophisticated design utilizing hardware-accelerated animations and modern glassmorphism effects.
-
-## Project Structure
-
-- `src/components/`: Modular UI components and structural layouts.
-- `src/pages/`: Primary page-level views and routing logic.
-- `src/index.css`: Design system tokens and global style definitions.
-- `public/`: Static assets and media resources.
+Claims on the page describe the app's code as of `alpha.2.2`. When the app changes, update `src/pages/Home.jsx`.
 
 ## Development Environment
 
