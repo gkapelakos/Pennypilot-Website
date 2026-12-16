@@ -125,10 +125,10 @@ function Features() {
             </p>
           </div>
           <Shot
-            file="app-transactions.png"
-            width="720"
-            height="810"
-            alt="Transactions screen with income, expenses and net totals above two dated entries"
+            file="activity.webp"
+            width="880"
+            height="1284"
+            alt="Activity showing income and expenses grouped by day"
           />
         </div>
 
@@ -154,10 +154,10 @@ function Features() {
             </p>
           </div>
           <Shot
-            file="app-subscriptions.png"
-            width="720"
-            height="1050"
-            alt="Subscriptions screen showing monthly spend, projected annual cost and a Netflix entry"
+            file="subscriptions.webp"
+            width="880"
+            height="1284"
+            alt="Subscriptions showing monthly spending and renewal dates for five active plans"
           />
         </div>
       </div>
@@ -169,7 +169,7 @@ function Shot({ file, alt, width, height }) {
   return (
     <figure className="shot">
       <img src={`/assets/${file}`} alt={alt} width={width} height={height} loading="lazy" />
-      <figcaption>Earlier version with sample data</figcaption>
+      <figcaption>PennyPilot v2.0.0-alpha.2.9 with sample data</figcaption>
     </figure>
   )
 }
