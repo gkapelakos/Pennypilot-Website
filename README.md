@@ -4,7 +4,7 @@ This repository contains the source code for the official PennyPilot landing pag
 
 The site is a single page: what the app does, what it sends over the network, what doesn't work yet, and how to install it. It is built with React 18, Vite and React Router, with plain CSS and self-hosted fonts. It has no analytics or cookies.
 
-Claims on the page describe the app's code as of `alpha.2.2`. When the app changes, update `src/pages/Home.jsx`.
+The page describes the Android release tagged `v2.0.0-alpha.2.8`. For a new release, check the feature and privacy claims in `src/pages/Home.jsx` and update `VERSION` in `src/links.js` so the source links match.
 
 ## Development Environment
 

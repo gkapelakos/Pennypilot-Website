@@ -1,5 +1,5 @@
 import { DownloadButton } from '../components/Header'
-import { REPO, src } from '../links'
+import { REPO, RELEASES, VERSION, src } from '../links'
 
 export default function Home() {
   return (
@@ -15,13 +15,13 @@ export default function Home() {
 const traffic = [
   {
     item: 'Receipt photos',
-    value: 'read on the phone',
+    value: 'processed on device',
     file: 'lib/src/presentation/screens/transactions/receipt_scan_screen.dart',
   },
   {
-    item: 'Gmail, if you connect it',
-    value: 'fetched from Google',
-    file: 'lib/src/services/email_service.dart',
+    item: 'Connected inboxes',
+    value: 'Google or Apple',
+    file: 'lib/src/services/mail_sources.dart',
   },
   {
     item: 'Exchange rates',
@@ -29,14 +29,9 @@ const traffic = [
     file: 'lib/src/services/currency_api_service.dart',
   },
   {
-    item: 'Intro animations',
-    value: 'lottie.host',
-    file: 'lib/src/presentation/screens/onboarding/onboarding_screen.dart',
-  },
-  {
-    item: 'App font',
-    value: 'Google Fonts',
-    file: 'lib/src/core/theme/app_theme.dart',
+    item: 'Update checks',
+    value: 'GitHub',
+    file: 'lib/src/services/update_service.dart',
   },
   {
     item: 'ML Kit diagnostics',
@@ -65,15 +60,15 @@ function Hero() {
             <a href={REPO}>Read the source</a>
           </div>
           <p className="note">
-            It is an alpha. Check <a href="#limits">what doesn’t work yet</a> before
-            you rely on it.
+            This guide covers <a href={`${RELEASES}/tag/v${VERSION}`}>v{VERSION}</a>.
+            {' '}Check the <a href="#limits">alpha limits</a> before you install.
           </p>
         </div>
 
         <figure className="receipt">
           <figcaption>
             <h2>What goes over the network</h2>
-            <p>Each line links to where you can check it.</p>
+            <p>Check the source for each entry.</p>
           </figcaption>
           <dl>
             {traffic.map((row) => (
@@ -103,19 +98,30 @@ function Features() {
           <div>
             <h2>Receipts</h2>
             <p>
-              Take a photo or pick one from your gallery. PennyPilot reads the
-              merchant, date and total, and shows them to you before you import
-              the transaction.
+              Take a photo or choose one from your gallery. Check the merchant,
+              date and total before you save. For a return, switch on <strong>Refund</strong>.
             </p>
             <p>
-              The text recognition covers Latin script only, so a receipt printed
-              in Greek won’t read properly.
+              If a Greek receipt is hard to read, choose <strong>Greek + English</strong>
+              {' '}and tap <strong>Read again</strong>. You can also try a sample receipt
+              without adding a purchase.
             </p>
-            <h2>Gmail</h2>
+            <h2>Email receipts</h2>
             <p>
-              You can also connect a Gmail account with read-only access.
-              PennyPilot looks for receipts in your mail and parses them on the
-              phone. Local-only mode turns this scan off.
+              Open <strong>Home → More options → Connect Email</strong>. iCloud
+              Mail requires an app-specific password. <a href="#limits">Google
+              sign-in can fail</a> in this release.
+            </p>
+            <p>
+              Each scan checks up to 100 matching emails per inbox on your phone.
+              Preview up to five new receipts before importing. Local-only mode
+              pauses mail scans.
+            </p>
+            <h2>CSV export</h2>
+            <p>
+              Choose <strong>Settings → Backups → Export to CSV</strong> to save
+              your transactions as a file you can open in a spreadsheet. You
+              can’t use it to restore the app.
             </p>
           </div>
           <Shot
@@ -130,13 +136,21 @@ function Features() {
           <div>
             <h2>Subscriptions</h2>
             <p>
-              After an email scan, PennyPilot groups charges that repeat and
-              estimates the next renewal date. A price rise of more than 10% gets
-              flagged. You can add a subscription by hand too.
+              Add a recurring bill by hand or let PennyPilot look for repeat
+              charges after an email import. See estimated renewal dates and
+              monthly totals for each currency.
             </p>
+            <h2>Monthly budget</h2>
             <p>
-              The list shows what you pay each month and what that adds up to
-              over a year.
+              Open <strong>Home → More options → Monthly budget</strong> to set
+              a spending limit. Home shows what’s left for the month and estimates
+              what you can spend today after expenses and upcoming bills.
+            </p>
+            <h2>Biometric lock</h2>
+            <p>
+              Turn on <strong>Biometric Lock</strong> in Privacy &amp; Security.
+              On supported phones, Android asks you to unlock PennyPilot when
+              you open it or return from the background.
             </p>
           </div>
           <Shot
@@ -155,25 +169,25 @@ function Shot({ file, alt, width, height }) {
   return (
     <figure className="shot">
       <img src={`/assets/${file}`} alt={alt} width={width} height={height} loading="lazy" />
-      <figcaption>Screenshot with sample data</figcaption>
+      <figcaption>Earlier version with sample data</figcaption>
     </figure>
   )
 }
 
 const limits = [
-  ['App lock', 'There is a biometric switch in settings, but the app does not yet ask for your fingerprint when it opens.'],
-  ['Encryption', 'The database is not encrypted. It relies on Android keeping each app’s files private.'],
-  ['Sync', 'There is no way to sync between devices.'],
-  ['Budgets', 'You cannot set a monthly budget yet, so the safe-to-spend card has no number to show.'],
-  ['CSV export', 'The export reads a different database from the one your transactions are saved in. Do not count on it as a backup.'],
-  ['Renewal reminders', 'The app does not send notifications.'],
+  ['Gmail', 'Google sign-in can fail in this release. If you have 2-Step Verification and Google offers app passwords, choose “Use a Google app password”. Never enter your regular Google password in PennyPilot.'],
+  ['Outlook', 'You can’t connect an Outlook account in this release.'],
+  ['Email attachments', 'The scanner reads text and HTML in the email body. It skips PDF-only receipts.'],
+  ['Renewal reminders', 'You can check renewal dates in the app. PennyPilot doesn’t send reminder notifications.'],
+  ['Device sync', 'Transactions don’t sync between devices.'],
+  ['Database encryption', 'The biometric lock controls access to the app. PennyPilot relies on Android to protect the database files and doesn’t encrypt them separately.'],
 ]
 
 function Limits() {
   return (
     <section id="limits" className="section tinted">
       <div className="wrap narrow">
-        <h2>What doesn’t work yet</h2>
+        <h2>Alpha limits</h2>
         <dl className="limits">
           {limits.map(([name, text]) => (
             <div key={name}>
@@ -202,16 +216,14 @@ function Install() {
         <div id="source">
           <h2>Build it yourself</h2>
           <p>
-            The app is written in Flutter. Before building, add your own{' '}
-            <code>android/app/google-services.json</code> and copy{' '}
-            <code>secrets.dart.example</code> to <code>secrets.dart</code> in{' '}
-            <code>lib/src/config</code>.
+            Clone the release below, then follow the{' '}
+            <a href={src('docs/android-setup.md')}>Android setup guide</a> to
+            add your own <code>android/app/google-services.json</code> before
+            running Flutter.
           </p>
-          <pre><code>{`git clone ${REPO}.git
+          <pre><code>{`git clone --branch v${VERSION} ${REPO}.git
 cd PennyPilot
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-flutter gen-l10n
 flutter run`}</code></pre>
         </div>
       </div>
